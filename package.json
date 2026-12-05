@@ -22,7 +22,7 @@
     "./lib/esm/package.js",
     "./lib/esm/ontology.js",
     "./lib/esm/shapes.js",
-    "./lib/esm/ontologies/irlcg.register.js",
+    "./lib/esm/ontologies/index.js",
     "./lib/esm/shapes/*"
   ],
   "exports": {
@@ -45,6 +45,10 @@
     "./package": {
       "types": "./lib/esm/package.d.ts",
       "import": "./lib/esm/package.js"
+    },
+    "./ontologies/*": {
+      "types": "./lib/esm/ontologies/*.d.ts",
+      "import": "./lib/esm/ontologies/*.js"
     }
   },
   "scripts": {
@@ -53,11 +57,11 @@
     "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
-    "@_linked/core": "^2.48.0",
-    "@_linked/schema": "^1.9.2"
+    "@_linked/core": "^3.0.0",
+    "@_linked/schema": "^2.0.0"
   },
   "devDependencies": {
-    "@_linked/cli": "1.61.0",
+    "@_linked/cli": "2.0.1",
     "@changesets/changelog-github": "^1.0.0",
     "@changesets/cli": "^3.0.0",
     "@types/n3": "^1.26.6",

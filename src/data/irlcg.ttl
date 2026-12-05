@@ -9,12 +9,15 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <http://schema.org/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 irlcg: a owl:Ontology ;
     dc:title "IRLCG portable participation ontology" ;
     dcterms:description "Portable real-world participation mechanics shared by Linked applications. Application scoring, policy, user interfaces, and domain-specific records are intentionally excluded." ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.1.0" ;
+    vann:preferredNamespacePrefix "irlcg" ;
+    vann:preferredNamespaceUri "https://linked.cm/ont/irlcg/" .
 
 irlcg:Team a owl:Class ;
     rdfs:label "Team" ;
