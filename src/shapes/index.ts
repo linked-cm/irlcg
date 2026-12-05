@@ -4,5 +4,5 @@
  * A shape registers when its module is evaluated, so this module exists to be imported for that
  * side effect alone: `import '@linked.cm/irlcg/shapes/index';`. It has no exports.
  */
-import '../ontologies/irlcg.register.js';
+import '../ontologies/index.js';
 import './irlcgShapes.js';

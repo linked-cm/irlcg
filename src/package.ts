@@ -9,12 +9,12 @@ const registration = linkedPackage(irlcgPackageName, {
 
 export const {
   getPackageShape,
-  linkedOntology,
   linkedShape,
   linkedUtil,
   packageExports,
   packageMetadata,
   registerPackageExport,
+  registerOntologies,
   registerPackageModule,
 } = registration;
 
