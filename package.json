@@ -22,7 +22,7 @@
     "./lib/esm/package.js",
     "./lib/esm/ontology.js",
     "./lib/esm/shapes.js",
-    "./lib/esm/ontologies/irlcg.register.js",
+    "./lib/esm/ontologies/index.js",
     "./lib/esm/shapes/*"
   ],
   "exports": {
@@ -45,6 +45,10 @@
     "./package": {
       "types": "./lib/esm/package.d.ts",
       "import": "./lib/esm/package.js"
+    },
+    "./ontologies/*": {
+      "types": "./lib/esm/ontologies/*.d.ts",
+      "import": "./lib/esm/ontologies/*.js"
     }
   },
   "scripts": {

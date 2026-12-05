@@ -20,6 +20,7 @@ const PREFIXES: Record<string, string> = {
   rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
   owl: 'http://www.w3.org/2002/07/owl#',
   rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
+  vann: 'http://purl.org/vocab/vann/',
 };
 const short = (iri: string) => {
   for (const [p, base] of Object.entries(PREFIXES)) if (iri.startsWith(base)) return `${p}:${iri.slice(base.length)}`;
@@ -43,6 +44,13 @@ describe('@_linked/irlcg ontology contract', () => {
     expect(irlcgPackageName).toBe('@_linked/irlcg');
     expect(irlcgPackageBaseUri).toBe('https://linked.cm/');
     expect(ontologyBaseUri).toBe('https://linked.cm/ont/irlcg/');
+  });
+
+  it('suggests its prefix and namespace on the ontology node (vann)', () => {
+    const ontology = byId.get('irlcg:');
+    expect(ontology?.['@type']).toEqual(['owl:Ontology']);
+    expect(ontology?.['vann:preferredNamespacePrefix']).toEqual(['irlcg']);
+    expect(ontology?.['vann:preferredNamespaceUri']).toEqual([ontologyBaseUri]);
   });
 
   it('declares every exported portable class exactly once', () => {
